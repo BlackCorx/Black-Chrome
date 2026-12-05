@@ -8,11 +8,7 @@
     //┣━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┫
     const getVideo = () => {
         const candidates = [...document.querySelectorAll("video")]
-            .filter(v =>
-                v.readyState > 0 &&
-                v.videoWidth > 0 &&
-                !v.disablePictureInPicture
-            );
+            .filter(v => v.readyState > 0 && v.videoWidth > 0);
         //┣━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┫
         const playing = candidates.filter(v => !v.paused && !v.ended);
         const pool = playing.length ? playing : candidates;
@@ -30,6 +26,7 @@
             return;
         }
         try {
+            video.disablePictureInPicture = false;
             await video.requestPictureInPicture();
         } catch (err) {
             console.error("[PiP]", err);
